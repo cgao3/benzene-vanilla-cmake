@@ -30,7 +30,7 @@ CMakve version 3.5 or above
 
 Dependent libraries: 
 ```
-Boost, version 1.54 or higher
+Boost, version 1.60 or higher
 on Ubuntu, install boost via sudo apt-get install libboost-all-dev
 ```
 
