@@ -35,9 +35,9 @@ void MiscUtil::FindProgramDir(int argc, char* argv[])
     #endif
 
     #if (defined (BOOST_FILESYSTEM_VERSION) && (BOOST_FILESYSTEM_VERSION == 3))
-        programDir = path(argv[0]).branch_path();
+        programDir = path(argv[0]).parent_path();
     #else
-        programDir = path(argv[0], native).branch_path();
+        programDir = path(argv[0], native).parent_path();
     #endif
 }
 
@@ -82,7 +82,7 @@ std::string MiscUtil::OpenFile(std::string name, std::ifstream& f)
     #endif
     {
         path p = programDir / name;
-        p.normalize();
+        p.lexically_normal();
         #if (defined (BOOST_FILESYSTEM_VERSION) && (BOOST_FILESYSTEM_VERSION == 3))
             programDirFile = p.string();
         #else
@@ -94,7 +94,7 @@ std::string MiscUtil::OpenFile(std::string name, std::ifstream& f)
     }
     {
         path p = boost::filesystem::path(ABS_TOP_SRCDIR) / "share" / name;
-        p.normalize();
+        p.lexically_normal();
         #if (defined (BOOST_FILESYSTEM_VERSION) && (BOOST_FILESYSTEM_VERSION == 3))
             absFile = p.string();
         #else
@@ -106,7 +106,7 @@ std::string MiscUtil::OpenFile(std::string name, std::ifstream& f)
     }
     {
         path p = boost::filesystem::path(DATADIR) / name;
-        p.normalize();
+        p.lexically_normal();
         #if (defined (BOOST_FILESYSTEM_VERSION) && (BOOST_FILESYSTEM_VERSION == 3))
             dataFile = p.string();
         #else
